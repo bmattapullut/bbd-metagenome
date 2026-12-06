@@ -1,0 +1,19 @@
+```{bash}
+
+# Filter bins with CheckM completeness > 15% (column 13) and extract bin IDs
+awk '$13>15' checkm_results_bbd.txt
+
+# Extract locus_tag ($1) and EC_number ($5) with non-empty EC, tab-separated, without header
+awk -F '\t' '$5{OFS="\t"; print $1, $5}' ../prokka/metabat.5/metabat.5.tsv | grep -v '^locus' > metabat.5.ec
+
+# Query MinPath reports for photosynthesis light reactions (PWY-101) and tetrathionate reduction (PWY-5360)
+grep 'PWY-101' *.ec.report
+grep 'PWY-5360' *.ec.report
+
+# Cross-reference bin taxonomy in GTDB-Tk summary
+grep 'metabat.26' ../gtdbtk/gtdbtk.bac120.summary.tsv
+
+```
+
+
+```

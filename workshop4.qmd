@@ -1,0 +1,265 @@
+---
+title: "Workshop 4"
+author: "Brihatee Mattapullut"
+date: "`r format(Sys.time(), '%d %B, %Y')`"
+
+# Output Config
+format: 
+  # HTML Output
+  html:
+    theme: cosmo          # Modern Bootstrap theme with clean typography
+    highlight-style: a11y # High-contrast syntax highlighting for code
+    toc: true             # Includes a Table of Contents
+    toc-depth: 3          # Captures down to sub-subsections (e.g., 3.1.1)
+    toc-location: left    # Pins TOC to left sidebar so it doesn't block main page
+    toc-title: "Contents" # Custom title for the TOC sidebar
+    number-sections: true # Numbers sections automatically (e.g., 1, 1.1, 2)
+    code-fold: true       # Collapses code blocks by default under a dropdown
+    code-summary: "Show code" # Label text on collapsed code blocks
+    code-tools: true      # Adds global code menu (Show/Hide All Code) at top right
+    code-copy: true       # Adds a one-click copy button to code blocks
+    embed-resources: true # Bundles images/CSS into a single stand-alone HTML file
+    df-print: paged       # Formats data frames into interactive paged tables
+    fig-height: 5         # Default plot height in inches
+    fig-width: 8          # Default plot width in inches
+    #fig-responsive: true # Scales figures smoothly across screen sizes
+    smooth-scroll: true   # Enables smooth scrolling when clicking TOC links
+---
+
+# Step 5
+
+## Viewing results
+head checkm_results_bbd.txt 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Bin Id                Marker lineage            # genomes   # markers   # marker sets    0     1    2   3   4   5+   Completeness   Contamination   Strain heterogeneity  
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  contig_328      o__Cytophagales (UID2936)           47         454           336         9    438   7   0   0   0       97.62            1.64              14.29          
+  metabat.26      p__Cyanobacteria (UID2189)          82         579           450         11   565   3   0   0   0       97.56            0.67               0.00          
+  metabat.5         s__algicola (UID2846)             47         571           303        274   289   8   0   0   0       54.72            1.60              37.50          
+  metabat.35        s__algicola (UID2846)             47         571           303        404   163   4   0   0   0       30.47            0.52               0.00          
+  metabat.38         k__Bacteria (UID203)            5449        104            58         85    19   0   0   0   0       29.31            0.00               0.00          
+  metabat.47         k__Bacteria (UID203)            5449        103            57         85    17   1   0   0   0       28.95            1.75              100.00         
+  metabat.29   c__Deltaproteobacteria (UID3216)       83         247           155        168    79   0   0   0   0       28.82            0.00               0.00          
+
+## viewing results (More lines)
+
+jc784821@rstudio26:~/bbd-metagenome/checkm$ head -n 20 checkm_results_bbd.txt 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Bin Id                Marker lineage            # genomes   # markers   # marker sets    0     1    2   3   4   5+   Completeness   Contamination   Strain heterogeneity  
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  contig_328      o__Cytophagales (UID2936)           47         454           336         9    438   7   0   0   0       97.62            1.64              14.29          
+  metabat.26      p__Cyanobacteria (UID2189)          82         579           450         11   565   3   0   0   0       97.56            0.67               0.00          
+  metabat.5         s__algicola (UID2846)             47         571           303        274   289   8   0   0   0       54.72            1.60              37.50          
+  metabat.35        s__algicola (UID2846)             47         571           303        404   163   4   0   0   0       30.47            0.52               0.00          
+  metabat.38         k__Bacteria (UID203)            5449        104            58         85    19   0   0   0   0       29.31            0.00               0.00          
+  metabat.47         k__Bacteria (UID203)            5449        103            57         85    17   1   0   0   0       28.95            1.75              100.00         
+  metabat.29   c__Deltaproteobacteria (UID3216)       83         247           155        168    79   0   0   0   0       28.82            0.00               0.00          
+  metabat.40        k__Bacteria (UID3060)            138         338           246        250    88   0   0   0   0       23.98            0.00               0.00          
+  metabat.28         k__Bacteria (UID203)            5449        102            56         86    16   0   0   0   0       23.21            0.00               0.00          
+  metabat.16         k__Bacteria (UID203)            5449        104            58         88    16   0   0   0   0       21.55            0.00               0.00          
+  metabat.51   c__Deltaproteobacteria (UID3218)       61         284           169        201    83   0   0   0   0       18.40            0.00               0.00          
+  metabat.3       o__Clostridiales (UID1212)         172         263           149        212    51   0   0   0   0       16.55            0.00               0.00          
+  metabat.62         k__Bacteria (UID203)            5449        104            58         90    14   0   0   0   0       16.54            0.00               0.00          
+  metabat.10         k__Bacteria (UID203)            5449        103            58         94    9    0   0   0   0       15.52            0.00               0.00          
+  metabat.69        k__Bacteria (UID3060)            138         338           246        276    62   0   0   0   0       14.85            0.00               0.00          
+  metabat.58     p__Proteobacteria (UID3061)         115         395           260        309    86   0   0   0   0       14.59            0.00               0.00          
+  metabat.57         k__Bacteria (UID203)            5449        104            58         95    9    0   0   0   0       13.79            0.00               0.00          
+## Bins with  completeness greater than 15%
+
+jc784821@rstudio26:~/bbd-metagenome/checkm$ cat checkm_results_bbd.txt | awk '$13>15'
+  contig_328      o__Cytophagales (UID2936)           47         454           336         9    438   7   0   0   0       97.62            1.64              14.29          
+  metabat.26      p__Cyanobacteria (UID2189)          82         579           450         11   565   3   0   0   0       97.56            0.67               0.00          
+  metabat.5         s__algicola (UID2846)             47         571           303        274   289   8   0   0   0       54.72            1.60              37.50          
+  metabat.35        s__algicola (UID2846)             47         571           303        404   163   4   0   0   0       30.47            0.52               0.00          
+  metabat.38         k__Bacteria (UID203)            5449        104            58         85    19   0   0   0   0       29.31            0.00               0.00          
+  metabat.47         k__Bacteria (UID203)            5449        103            57         85    17   1   0   0   0       28.95            1.75              100.00         
+  metabat.29   c__Deltaproteobacteria (UID3216)       83         247           155        168    79   0   0   0   0       28.82            0.00               0.00          
+  metabat.40        k__Bacteria (UID3060)            138         338           246        250    88   0   0   0   0       23.98            0.00               0.00          
+  metabat.28         k__Bacteria (UID203)            5449        102            56         86    16   0   0   0   0       23.21            0.00               0.00          
+  metabat.16         k__Bacteria (UID203)            5449        104            58         88    16   0   0   0   0       21.55            0.00               0.00          
+  metabat.51   c__Deltaproteobacteria (UID3218)       61         284           169        201    83   0   0   0   0       18.40            0.00               0.00          
+  metabat.3       o__Clostridiales (UID1212)         172         263           149        212    51   0   0   0   0       16.55            0.00               0.00          
+  metabat.62         k__Bacteria (UID203)            5449        104            58         90    14   0   0   0   0       16.54            0.00               0.00          
+  metabat.10         k__Bacteria (UID203)            5449        103            58         94    9    0   0   0   0       15.52            0.00               0.00          
+
+
+### we just want the bin ID not the entire line
+
+contig_328
+metabat.26
+metabat.5
+metabat.35
+metabat.38
+metabat.47
+metabat.29
+metabat.40
+metabat.28
+metabat.16
+metabat.51
+metabat.3
+metabat.62
+metabat.10
+
+# Step 6
+
+jc784821@rstudio26:~/bbd-metagenome/gtdbtk$ while read bin;do echo $bin;done < ../checkm/bbd_topbins.txt
+contig_328
+metabat.26
+metabat.5
+metabat.35
+metabat.38
+metabat.47
+metabat.29
+metabat.40
+metabat.28
+metabat.16
+metabat.51
+metabat.3
+metabat.62
+metabat.10
+
+jc784821@rstudio26:~/bbd-metagenome/gtdbtk$ while read bin;do echo "../metabat/bins_bbd/${bin}.fa";done < ../checkm/bbd_topbins.txt
+../metabat/bins_bbd/contig_328.fa
+../metabat/bins_bbd/metabat.26.fa
+../metabat/bins_bbd/metabat.5.fa
+../metabat/bins_bbd/metabat.35.fa
+../metabat/bins_bbd/metabat.38.fa
+../metabat/bins_bbd/metabat.47.fa
+../metabat/bins_bbd/metabat.29.fa
+../metabat/bins_bbd/metabat.40.fa
+../metabat/bins_bbd/metabat.28.fa
+../metabat/bins_bbd/metabat.16.fa
+../metabat/bins_bbd/metabat.51.fa
+../metabat/bins_bbd/metabat.3.fa
+../metabat/bins_bbd/metabat.62.fa
+../metabat/bins_bbd/metabat.10.fa
+
+### Doing the copy
+
+# Step 7
+
+### running prokka for a single bin
+jc784821@rstudio26:~/bbd-metagenome/prokka$ cat ../checkm/bbd_topbins.txt
+contig_328
+metabat.26
+metabat.5
+metabat.35
+metabat.38
+metabat.47
+metabat.29
+metabat.40
+metabat.28
+metabat.16
+metabat.51
+metabat.3
+metabat.62
+metabat.10
+
+jc784821@rstudio26:~/bbd-metagenome/prokka$ ls metabat.5
+metabat.5.err  metabat.5.fsa  metabat.5.sqn
+metabat.5.faa  metabat.5.gbk  metabat.5.tbl
+metabat.5.ffn  metabat.5.gff  metabat.5.tsv
+metabat.5.fna  metabat.5.log  metabat.5.txt
+
+# Step 8
+
+jc784821@rstudio26:~/bbd-metagenome/minpath$ head ../prokka/metabat.5/metabat.5.tsv
+locus_tag       ftype   length_bp       gene    EC_numberCOG     product
+GGAMGPBB_00001  CDS     261                             hypothetical protein
+GGAMGPBB_00002  CDS     279                             hypothetical protein
+GGAMGPBB_00003  CDS     177                             hypothetical protein
+GGAMGPBB_00004  CDS     174                             hypothetical protein
+GGAMGPBB_00005  CDS     132                             hypothetical protein
+GGAMGPBB_00006  CDS     207                             hypothetical protein
+GGAMGPBB_00007  CDS     273                             hypothetical protein
+GGAMGPBB_00008  CDS     324                             hypothetical protein
+GGAMGPBB_00009  CDS     120                             hypothetical protein
+jc784821@rstudio26:~/bbd-metagenome/minpath$ 
+
+### 8.1
+You should see 9 genes displayed. Many will be missing annotations (called hypothetical protein) but some will have a gene name (eg manA), an EC (Enzyme Commission) number (eg 5.3.1.8), a COG (Clusters of Orthologous Genes) id (eg COG1482) and a protein name (eg Mannose-6-phosphate isomerase ManA).
+
+For input to minpath we only want to keep a unique ID for each gene (column 1) and its EC number (column 5). We can transform the tsv into this format using awk like this
+
+jc784821@rstudio26:~/bbd-metagenome/minpath$ head ../prokka/metabat.5/metabat.5.tsv | awk -F '\t' '{print $1,$5}'
+locus_tag EC_number
+GGAMGPBB_00001 
+GGAMGPBB_00002 
+GGAMGPBB_00003 
+GGAMGPBB_00004 
+GGAMGPBB_00005 
+GGAMGPBB_00006 
+GGAMGPBB_00007 
+GGAMGPBB_00008 
+GGAMGPBB_00009 
+
+*Note that here we are using -F '\t' to tell awk that our input is tab separated. We also want to filter the output to only include lines with an EC number*
+
+jc784821@rstudio26:~/bbd-metagenome/minpath$ head ../prokka/metabat.5/metabat.5.tsv | awk -F '\t' '{print $1,$5}'
+locus_tag EC_number
+GGAMGPBB_00001 
+GGAMGPBB_00002 
+GGAMGPBB_00003 
+GGAMGPBB_00004 
+GGAMGPBB_00005 
+GGAMGPBB_00006 
+GGAMGPBB_00007 
+GGAMGPBB_00008 
+GGAMGPBB_00009 
+
+*Next we need to ensure that the output is tab separated and we also need to remove the header line- only gives 10 first*
+*change head to cat to include all genes*
+
+jc784821@rstudio26:~/bbd-metagenome/minpath$ cat ../prokka/metabat.5/metabat.5.tsv | awk -F '\t' '$5{OFS="\t";print $1,$5}' | grep -v '^locus'
+GGAMGPBB_00088  2.2.1.5
+GGAMGPBB_00093  1.2.4.2
+GGAMGPBB_00105  2.7.11.1
+GGAMGPBB_00138  6.3.4.2
+GGAMGPBB_00140  4.2.1.11
+GGAMGPBB_00193  6.3.2.10
+GGAMGPBB_00199  2.1.1.199
+GGAMGPBB_00201  2.5.1.145
+GGAMGPBB_00337  2.2.1.-
+GGAMGPBB_00370  2.7.11.1
+GGAMGPBB_00795  4.2.1.47
+GGAMGPBB_00798  4.2.1.47
+GGAMGPBB_00861  3.1.13.1
+
+*Finally we send the output to a file so that it can be used as input to minpath*
+
+Results are saved in file: metabat.5.ec.report
+Details are saved in file: metabat.5.ec.details
+jc784821@rstudio26:~/bbd-metagenome/minpath$ head metabat.5.ec.report 
+path COLANSYN-PWY any n/a  naive 1  minpath 1  fam0  9  fam-found  1  name  colanic acid building blocks biosynthesis
+path PWY-7218 any n/a  naive 1  minpath 1  fam0  21  fam-found  1  name  photosynthetic 3-hydroxybutanoate biosynthesis (engineered)
+path PWY-6146 any n/a  naive 1  minpath 0  fam0  20  fam-found  1  name  Methanobacterium thermoautotrophicum biosynthetic metabolism
+path P441-PWY any n/a  naive 1  minpath 0  fam0  21  fam-found  1  name  superpathway of N-acetylneuraminate degradation
+path PWY-8004 any n/a  naive 1  minpath 0  fam0  8  fam-found  1  name  Entner-Doudoroff pathway I
+path PWY-5484 any n/a  naive 1  minpath 0  fam0  11  fam-found  1  name  glycolysis II (from fructose 6-phosphate)
+path ANAGLYCOLYSIS-PWY any n/a  naive 1  minpath 0  fam0  10  fam-found  1  name  glycolysis III (from glucose)
+path PWY-1042 any n/a  naive 1  minpath 0  fam0  5  fam-found  1  name  glycolysis IV
+path P341-PWY any n/a  naive 1  minpath 0  fam0  9  fam-found  1  name  glycolysis V (Pyrococcus)
+path PWY-5084 any n/a  naive 1  minpath 1  fam0  3  fam-found  1  name  2-oxoglutarate decarboxylation to succinyl-CoA
+
+*There is a huge amount of information in the outputs from minpath. To keep things tractable we are just going to look at two pathways.*
+
+*The first pathway is named photosynthesis light reactions and has the metacyc code PWY-101. This pathway includes the essential components of photosynthesis that occur in light, Photosystem I and Photosystem II.* 
+
+jc784821@rstudio26:~/bbd-metagenome/minpath$ grep 'PWY-101' *.ec.report
+metabat.28.ec.report:path PWY-101 any n/a  naive 1  minpath 1  fam0  4  fam-found  4  name  photosynthesis light reactions
+
+# 4.1
+*How many bins contain at least one gene from this pathway?*
+*Which bin has all of the genes (ie a complete pathway)?*
+*For which bins does minpath keep the pathway (minpath 1)?*
+*Cross reference your results with the output from gtdbtk to see the taxonomy of bins containing this pathway. Note that you will need to modify the commands below to use the correct bin numbers (these will be different for everyone).*
+
+jc784821@rstudio26:~/bbd-metagenome/minpath$ grep 'metabat.26' ../gtdbtk/gtdbtk.bac120.summary.tsv
+metabat.26      d__Bacteria;p__Cyanobacteria;c__Cyanobacteriia;o__Cyanobacteriales;f__Desertifilaceae;g__Roseofilum;s__Roseofilum reptotaenium_A  GCA_001890975.1 95.0    d__Bacteria;p__Cyanobacteria;c__Cyanobacteriia;o__Cyanobacteriales;f__Desertifilaceae;g__Roseofilum;s__Roseofilum reptotaenium_A   96.67   0.863   GCA_001890975.1 95.0    d__Bacteria;p__Cyanobacteria;c__Cyanobacteriia;o__Cyanobacteriales;f__Desertifilaceae;g__Roseofilum;s__Roseofilum reptotaenium_A   96.67   0.863   d__Bacteria;p__Cyanobacteria;c__Cyanobacteriia;o__Cyanobacteriales;f__Desertifilaceae;g__Roseofilum;s__   taxonomic classification defined by topology and ANI     topological placement and ANI have congruent species assignments GCA_002340255.1, s__Roseofilum sp002340255, 95.0, 94.18, 0.873   90.21   11      N/A      N/A
+jc784821@rstudio26:~/bbd-metagenome/minpath$ 
+
+*The second pathway is a little less obviously named. It is called superpathway of tetrathionate reduction and has metacyc code PWY-5360. This pathway is important because it includes enzymes required to reduce sulfite to hydrogen sulfide. Note that sulfite acts as the terminal electron acceptor in this pathway, however, in a broader sense the term “sulfate reducing” refers to micro-organisms that can produce sulfide from a range of oxidised sulfur compounds.*
+# 4.2
+*How many bins contain the pathway PWY-5360?*
+*What order (in a taxonomic sense) do these bins belong to? Are they in the same family?*
+*How strong is the evidence that these bins really have this pathway? Look at the fam-found and minpath columns.*
