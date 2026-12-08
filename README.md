@@ -53,3 +53,13 @@ Notes on working in this repository (you can delete this once you've read it):
   folder. Reads, assemblies and bins are far too big for git. Never use
   git add -f to get around this.
 -->
+
+Additional files at the repository root:
+- `index.Rmd`: Master RMarkdown index compiling all six pipeline steps into a unified report (`index.html`).
+- `workshop4.qmd` & `processing_w4.qmd`: Quarto analysis and post-processing reports synthesising MAG quality, taxonomy, and metabolic findings.
+- `bbd-metagenome.Rproj`: RStudio project configuration file.
+
+## How to Reproduce
+1. **HPC Pipeline Execution:** Navigate to the repository root on the JCU Linux/SLURM server and submit the stage-specific SLURM scripts located inside each tool folder (e.g., `flye/`, `metabat/`, `checkm/`, `gtdbtk/`, `run_prokka.sh`, `minpath/`) sequentially via `sbatch`.
+2. **Report Compilation:** Open `bbd-metagenome.Rproj` in RStudio and knit `index.Rmd` (or render `workshop4.qmd` / `processing_w4.qmd`) to generate the complete HTML report.
+3. **Version Control:** Large raw FASTQ files, intermediate alignments, and multi-gigabyte assembly outputs are excluded via `.gitignore`.
